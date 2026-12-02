@@ -31,6 +31,6 @@ python3 ./generic_self_expressive_multiview_clustering_senet_style_with_clusteri
 --upper-lower-mask-strength=1.0  \
 --tensorboard-log-dir=./outputs/runs_stickfigures2/ \
 --loss-weights-config=configs/stickfigures.yaml \
---batch-size=128
+--batch-size=128 \
 --dataset-path=data/datasets/enrc_data/stickfigures >> ./outputs/deep_imc_stickfigures_out.txt
 
