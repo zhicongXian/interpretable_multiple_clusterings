@@ -5,7 +5,7 @@ loss_weights:
     stability: 0.05
     augmentation_consistency: 100 #0.2 # 0.1#0.05
     independence:  0.2 #0.02 # 0.02
-    projection_orthogonality:  0.001#0.01
+    projection_orthogonality:  0.001 #0.01
     projection_overlap:  0.005 # 0.05
     beta_entropy:  0.01
     beta_mass_balance:  0.2
