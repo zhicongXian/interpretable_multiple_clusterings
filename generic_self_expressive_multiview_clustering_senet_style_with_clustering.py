@@ -532,7 +532,7 @@ class LossWeights:
     normalized_cut: float = 0.1 # 0.1
     cluster_assignment_orthogonality: float = 0.05
     cluster_diversity: float = 0.2
-    affinity_diversity: float = 0.2
+    affinity_diversity: float = 0.0
 
     def __post_init__(self) -> None:
         for field in fields(self):
