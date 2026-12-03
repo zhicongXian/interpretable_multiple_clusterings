@@ -21,9 +21,9 @@ export LAPACK=/usr/lib/x86_64-linux-gnu/lapack/liblapack.a
 # pip install -U pip setuptools wheel
 # train
 python3 ./generic_self_expressive_multiview_clustering_senet_style_with_clustering.py --clusters=3,3 \
---pretrain-epochs=500 \
---joint-epochs=1000 \
---view-epochs=1000 \
+--pretrain-epochs=1000 \
+--joint-epochs=2000 \
+--view-epochs=3000 \
 --checkpoint=./outputs/stickfigures_senet.pt \
 --visualization=./outputs/stickfigures_senet2.html \
 --dataset=stickfigures \
@@ -31,7 +31,7 @@ python3 ./generic_self_expressive_multiview_clustering_senet_style_with_clusteri
 --upper-lower-mask-strength=1.0  \
 --tensorboard-log-dir=./outputs/runs_stickfigures2/ \
 --loss-weights-config=configs/stickfigures.yaml \
---batch-size=128 \
+--batch-size=256 \
 --cluster-epochs=0 \
 --dataset-path=data/datasets/enrc_data/stickfigures >> ./outputs/deep_imc_stickfigures_out.txt
 

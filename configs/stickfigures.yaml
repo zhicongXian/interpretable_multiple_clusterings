@@ -3,7 +3,7 @@ loss_weights:
     self_expression: 0.2
     coefficient_regularization: 0.02
     stability: 0.05
-    augmentation_consistency: 0.5 #0.2 # 0.1#0.05
+    augmentation_consistency: 0.5 # 100 #0.2 # 0.1#0.05
     independence:  0.2 #0.02 # 0.02
     projection_orthogonality:  0.001 #0.01
     projection_overlap:  0.005 # 0.05
