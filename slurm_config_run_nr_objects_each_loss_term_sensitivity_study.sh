@@ -59,5 +59,9 @@ python3 ./generic_self_expressive_multiview_clustering_senet_style.py --clusters
 --augmentation-roles=color,material,shape   \
 --experiment-name="sensitivity_analysis__{$substring}" \
 --loss-weights-config=configs/nr_objects_sweeping_on_different_effects.yaml \
---dataset-path=data/datasets/enrc_data/nr_objects
+--dataset-path=data/datasets/enrc_data/nr_objects \
+--normalized-cut-weight=$hp1 \
+--augmentation-consistency=$hp2 \
+--cluster-diversity-weight=$hp3 \
+--affinity-diversity-weight=$hp4
 
