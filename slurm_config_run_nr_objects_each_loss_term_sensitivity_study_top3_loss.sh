@@ -5,7 +5,7 @@
 #SBATCH --output=./outputs/deep_imc_nr_objects_sensitivity_%A_%a.out
 #SBATCH --time=10-00:00:00
 #SBATCH --gres=gpu:1
-#SBATCH --mem=64G
+#SBATCH --mem=72G
 
 # debug info
 hostname
@@ -54,7 +54,7 @@ python3 ./generic_self_expressive_multiview_clustering_senet_style_csv_output.py
 --pretrain-epochs=1000 \
 --joint-epochs=2000 \
 --view-epochs=3000 \
---batch-size=256 \
+--batch-size=128 \
 --checkpoint="./outputs/nr_objects_top3_{$substring}.pt" \
 --visualization="./outputs/nr_objects_top3_{$substring}.html" \
 --dataset=nr_objects \
