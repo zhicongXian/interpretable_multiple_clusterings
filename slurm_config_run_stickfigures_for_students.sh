@@ -33,7 +33,7 @@ python3 ./generic_self_expressive_multiview_clustering_senet_style_with_clusteri
 --loss-weights-config=configs/stickfigures.yaml \
 --experiment-name=reruning_stick_figures_for_students \
 --batch-size=256 \
---cluster-epochs=0 \
+--cluster-epochs=1000 \
 --seed=0 \
 --dataset-path=data/datasets/enrc_data/stickfigures >> ./outputs/deep_imc_stickfigures_out.txt
 
