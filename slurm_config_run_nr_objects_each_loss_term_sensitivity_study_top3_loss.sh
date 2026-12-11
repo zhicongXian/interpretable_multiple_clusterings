@@ -47,14 +47,15 @@ if (( task_id >= ${#combinations[@]} )); then
 fi
 
 read -r hp1 hp2 hp3 hp4 hp5<<< "${combinations[$task_id]}"
-
+# previous batch-size=128 and self-expressive-neighborhood=16
 substring=normalized_cut_weight_${hp1}_augmentation_consistency_${hp2}_cluster_diversity_weight_${hp3}_affinity_diversity_weight_${hp4}
 # train
 python3 ./generic_self_expressive_multiview_clustering_senet_style_csv_output.py --clusters=6,2,3 \
 --pretrain-epochs=1000 \
 --joint-epochs=2000 \
 --view-epochs=3000 \
---batch-size=128 \
+--self-expression-neighbor=64 \
+--batch-size=256 \
 --checkpoint="./outputs/nr_objects_top3_{$substring}.pt" \
 --visualization="./outputs/nr_objects_top3_{$substring}.html" \
 --dataset=nr_objects \

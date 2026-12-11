@@ -28,6 +28,7 @@ python3 ./generic_self_expressive_multiview_clustering_senet_style.py --clusters
 --checkpoint=./outputs/nr_objects_v3.pt \
 --visualization=./outputs/nr_objects_v3.html \
 --dataset=nr_objects \
+--self-expression-neighbor=64 \
 --tensorboard-log-dir=./outputs/runs_nr_objects \
 --augmentation-roles=color,material,shape   \
 --experiment-name=with_augmentation_larger_weights \

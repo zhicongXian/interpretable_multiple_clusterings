@@ -305,7 +305,7 @@ class SemiOrthogonalProjectionHead(nn.Module):
 
     def orthonormal_weight(self) -> Tensor:
         # QR on P^T creates orthonormal columns, hence row-orthonormal P.
-        basis, triangular = torch.linalg.qr(self.weight_raw.transpose(0, 1), mode="reduced")
+        basis, triangular = torch.linalg.qr(self.weight_raw.transpose(0, 1), mode="reduced") # basis is the Q matrix and triangular is the R matrix
         signs = torch.sign(torch.diagonal(triangular)).detach() #
         signs = torch.where(signs == 0, torch.ones_like(signs), signs)
         return (basis * signs.unsqueeze(0)).transpose(0, 1)
