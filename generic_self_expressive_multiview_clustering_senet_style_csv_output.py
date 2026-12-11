@@ -2132,7 +2132,7 @@ def evaluate_clustering(
         for name, value in weight_dict.items()
     })
 
-    output_file = Path("outputs") / f"{dataset}_{args.experiment_name}_clustering_results.txt"
+    output_file = Path("outputs") / Path(f"outputs_simplified_loss_{dataset}") / f"{dataset}_{args.experiment_name}_clustering_results.txt"
     output_file.parent.mkdir(parents=True, exist_ok=True)
     with output_file.with_suffix(".csv").open("a", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
