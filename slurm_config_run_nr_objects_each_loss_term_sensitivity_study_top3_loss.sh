@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
-#SBATCH --job-name=deep_imc_nr_objects_sensitivity_study_top3
+#SBATCH --job-name=deep_imc_nr_objects_simplified_sensitivity_study_top3
 #SBATCH --array=0-143
-#SBATCH --output=./outputs/deep_imc_nr_objects_sensitivity_%A_%a.out
+#SBATCH --output=./outputs_simplified/deep_imc_nr_objects_sensitivity_%A_%a.out
 #SBATCH --time=10-00:00:00
 #SBATCH --gres=gpu:1
 #SBATCH --mem=72G
@@ -56,12 +56,12 @@ python3 ./generic_self_expressive_multiview_clustering_senet_style_csv_output.py
 --view-epochs=3000 \
 --self-expression-neighbor=64 \
 --batch-size=256 \
---checkpoint="./outputs/nr_objects_top3_{$substring}.pt" \
---visualization="./outputs/nr_objects_top3_{$substring}.html" \
+--checkpoint="./outputs_simplified/nr_objects_top3_{$substring}.pt" \
+--visualization="./outputs_simplified/nr_objects_top3_{$substring}.html" \
 --dataset=nr_objects \
---tensorboard-log-dir="./outputs/runs_nr_objects_top3_{$substring}" \
+--tensorboard-log-dir="./outputs_simplified/runs_nr_objects_top3_{$substring}" \
 --augmentation-roles=color,material,shape   \
---experiment-name="sensitivity_analysis_top3_{$substring}" \
+--experiment-name="sensitivity_analysis_top3_simplified_{$substring}" \
 --loss-weights-config=configs/nr_objects_sweeping_on_different_effects.yaml \
 --dataset-path=data/datasets/enrc_data/nr_objects \
 --seed=$hp5 \

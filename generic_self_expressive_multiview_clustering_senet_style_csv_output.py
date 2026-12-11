@@ -59,6 +59,8 @@ from data.load_stickfigures import load_stickfigures
 from data.load_gtsrb import load_gtsrb
 from utils.general_utils import set_seed
 from torchvision import transforms as T
+import json
+from dataclasses import asdict, is_dataclass
 
 def _integer_tuple(text: str) -> tuple[int, ...]:
     values = tuple(int(value.strip()) for value in text.split(",") if value.strip())
@@ -2124,6 +2126,12 @@ def evaluate_clustering(
     )
     print("  (Labels were not used during training.)")
 
+    weight_dict = asdict(weights) if is_dataclass(weights) else weights
+    weights_text = json.dumps({
+        name: round(float(value), 3)
+        for name, value in weight_dict.items()
+    })
+
     output_file = Path("outputs") / f"{dataset}_{args.experiment_name}_clustering_results.txt"
     output_file.parent.mkdir(parents=True, exist_ok=True)
     with output_file.with_suffix(".csv").open("a", newline="", encoding="utf-8") as file:
@@ -2135,7 +2143,7 @@ def evaluate_clustering(
             mean_score = float(matrices[metric][views, facet_indices].mean())
             for view, facet in zip(views, facet_indices):
                 writer.writerow([
-                    phase, random_state, str(weights), metric, model.view_names[view], facets[facet],
+                    phase, random_state, weight_dict, metric, model.view_names[view], facets[facet],
                     acc[view, facet], nmi[view, facet], ari[view, facet], mean_score,
                 ])
 
