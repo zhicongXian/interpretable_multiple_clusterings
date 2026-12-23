@@ -3,7 +3,7 @@
 #SBATCH --job-name=deep_imc_nr_objects_simplified_sensitivity_study_top3
 #SBATCH --array=0-143
 #SBATCH --output=./outputs_simplified_remove_stability/deep_imc_nr_objects_sensitivity_%A_%a.out
-#SBATCH --time=10-00:00:00
+#SBATCH --time=3-00:00:00
 #SBATCH --gres=gpu:1
 #SBATCH --mem=128G
 
