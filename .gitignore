@@ -8,3 +8,5 @@ models/__pycache__
 utils/__pycache__
 results
 outputs_simplified
+playground
+.run

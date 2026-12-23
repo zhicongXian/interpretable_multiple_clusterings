@@ -431,7 +431,7 @@ class GenericSelfExpressiveMultiView(nn.Module):
             ]
         )
 
-    def rotation(self) -> Tensor:
+    def    rotation(self) -> Tensor:
         basis, triangular = torch.linalg.qr(self.rotation_raw)
         signs = torch.sign(torch.diagonal(triangular)).detach()
         signs = torch.where(signs == 0, torch.ones_like(signs), signs)
@@ -482,7 +482,7 @@ class GenericSelfExpressiveMultiView(nn.Module):
         shared, rotated, rotation = self.encode_rotated(images)
         reconstruction = self.decoder(shared)
         beta = self.beta()
-        projected_views = self.project_views(rotated, beta)
+        projected_views = self.project_views(rotated, beta) # a list of embedding
         self_expression = [
             head(projected)
             for head, projected in zip(self.self_expression_heads, projected_views)
