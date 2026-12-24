@@ -41,5 +41,5 @@ python3 ./generic_self_expressive_multiview_clustering_senet_style_csv_output.py
 --tensorboard-log-dir=./outputs/runs_nr_objects \
 --augmentation-roles=color,material,shape   \
 --experiment-name=with_augmentation_larger_weights \
---dataset-path=data/datasets/enrc_data/nr_objects >> ./outputs/deep_imc_nr_objects_single_out.txt
+--dataset-path=/home/hpc/v100dd/v100dd15/data/enrc_data/nr_objects >> ./outputs/deep_imc_nr_objects_single_out.txt
 
