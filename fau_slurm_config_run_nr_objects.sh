@@ -1,17 +1,11 @@
 #!/usr/bin/env bash
 #
-#SBATCH --job-name=deep_imc_nr_objects_single
-#SBATCH --output=./outputs/deep_imc_nr_objects_single.txt
-#SBATCH --ntasks=1
-#SBATCH --time=10-00:00:00
-#SBATCH --gres=gpu:a100:1
-#SBATCH --mem=256G
-
-#
 #SBATCH --gres=gpu:a100:1
 #SBATCH --time=24:00:00
-#SBATCH --job-name=senet_cc_compare
-#SBATCH --output=res_cc_compare.txt
+#SBATCH --ntasks=1
+#SBATCH --job-name=deep_imc_nr_objects_single
+#SBATCH --output=./outputs/deep_imc_nr_objects_single.txt
+#SBATCH --mem=256G
 
 unset SLURM_EXPORT_ENV
 
