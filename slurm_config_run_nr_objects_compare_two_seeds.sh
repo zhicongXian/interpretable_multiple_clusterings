@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+#
+#SBATCH --job-name=deep_imc_nr_objects_compare_two_seeds
+#SBATCH --output=./outputs_nr_objects_compare_two_seeds/deep_imc_nr_objects_compare_two_seeds_%A_%a.out
+#SBATCH --array=0-4
+#SBATCH --ntasks=1
+#SBATCH --time=3-00:00:00
+#SBATCH --gres=gpu:1
+#SBATCH --mem=128G
+
+
+# debug info
+hostname
+which python3
+nvidia-smi
+
+env
+
+normalized_cut_weight=(0.2)
+augmentation_consistency=(0.2)
+cluster_diversity_weight=(0.2)
+affinity_diversity_weight=(0.0)
+seed=(0 49)
+neighborhood_size=(32 64)
+
+combinations=()
+for hp1 in "${normalized_cut_weight[@]}"; do
+    for hp2 in "${augmentation_consistency[@]}"; do
+        for hp3 in "${cluster_diversity_weight[@]}"; do
+            for hp4 in "${affinity_diversity_weight[@]}"; do
+              for hp5 in "${seed[@]}"; do
+                for hp6 in "${neighborhood_size[@]}"; do
+                  combinations+=("$hp1 $hp2 $hp3 $hp4 $hp5 $hp6")
+                done
+              done
+            done
+        done
+    done
+done
+
+# Select this task's combination.
+task_id=$SLURM_ARRAY_TASK_ID
+if (( task_id >= ${#combinations[@]} )); then
+    echo "Task index exceeds the number of combinations." >&2
+    exit 1
+fi
+
+read -r hp1 hp2 hp3 hp4 hp5 hp6<<< "${combinations[$task_id]}"
+# previous batch-size=128 and self-expressive-neighborhood=16
+substring=normalized_cut_weight_${hp1}_augmentation_consistency_${hp2}_cluster_diversity_weight_${hp3}_affinity_diversity_weight_${hp4}_neighborhood_${hp6}
+# train
+python3 ./senet_phase_metrics.py --clusters=6,2,3 \
+--pretrain-epochs=1000 \
+--joint-epochs=2000 \
+--view-epochs=3000 \
+--self-expression-neighbor=$hp6 \
+--batch-size=128 \
+--checkpoint="./outputs_nr_objects_compare_two_seeds/compare_2_seeds_{$substring}.pt" \
+--visualization="./outputs_nr_objects_compare_two_seeds/compare_2_seeds_{$substring}.html" \
+--dataset=nr_objects \
+--tensorboard-log-dir="./outputs_nr_objects_compare_two_seeds/compare_2_seeds_{$substring}" \
+--augmentation-roles=color,material,shape   \
+--experiment-name="nr_objects_compare_two_seeds{$substring}" \
+--loss-weights-config=configs/nr_objects_compare_two_seeds.yaml \
+--dataset-path=data/datasets/enrc_data/nr_objects \
+--seed=$hp5 \
+--normalized-cut-weight=$hp1 \
+--augmentation-consistency=$hp2 \
+--cluster-diversity-weight=$hp3 \
+--affinity-diversity-weight=$hp4 \
+
+
+
