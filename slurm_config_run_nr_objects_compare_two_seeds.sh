@@ -15,6 +15,10 @@ which python3
 nvidia-smi
 
 env
+# venv
+source /home/wiss/xian/venvs/subspace_clustering_3_12/bin/activate
+export BLAS=/usr/lib/x86_64-linux-gnu/blas/libblas.so.3
+export LAPACK=/usr/lib/x86_64-linux-gnu/lapack/liblapack.a
 
 normalized_cut_weight=(0.2)
 augmentation_consistency=(0.2)
